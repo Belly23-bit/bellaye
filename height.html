@@ -1,0 +1,2478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sidama Regional State Planning and Development Bureau</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary-blue: #003366;
+            --secondary-blue: #00509e;
+            --accent-gold: #d4af37;
+            --light-gray: #f8f9fa;
+            --dark-gray: #333;
+            --white: #ffffff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--dark-gray);
+            line-height: 1.6;
+            padding-top: 76px; /* For fixed navbar */
+        }
+        
+        /* Header & Navigation */
+        .navbar {
+            background-color: var(--primary-blue) !important;
+            box-shadow: var(--shadow);
+            padding: 0.5rem 1rem;
+        }
+        
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            color: var(--white) !important;
+            font-weight: 700;
+        }
+        
+        .logo-placeholder {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent-gold) 50%, var(--white) 50%);
+            border-radius: 8px;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+        
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9) !important;
+            font-weight: 500;
+            margin: 0 5px;
+            padding: 8px 15px !important;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--white) !important;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Carousel */
+        .carousel-item {
+            height: 500px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .carousel-caption {
+            background: rgba(0, 51, 102, 0.85);
+            border-radius: 8px;
+            padding: 20px;
+            bottom: 40px;
+        }
+        
+        /* Cards */
+        .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            margin-bottom: 20px;
+            height: 100%;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-title {
+            color: var(--primary-blue);
+            font-weight: 700;
+        }
+        
+        /* Buttons */
+        .btn-primary {
+            background-color: var(--primary-blue);
+            border-color: var(--primary-blue);
+            padding: 10px 25px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary-blue);
+            border-color: var(--secondary-blue);
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline-primary {
+            color: var(--primary-blue);
+            border-color: var(--primary-blue);
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--primary-blue);
+            border-color: var(--primary-blue);
+        }
+        
+        /* Sections */
+        .section-header {
+            color: var(--primary-blue);
+            border-bottom: 3px solid var(--accent-gold);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            display: inline-block;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-gold);
+            padding-left: 5px;
+        }
+        
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            margin-right: 10px;
+            transition: var(--transition);
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--accent-gold);
+            transform: translateY(-3px);
+        }
+        
+        /* Admin Panel */
+        .admin-container {
+            background-color: var(--light-gray);
+            min-height: 100vh;
+            padding-top: 20px;
+        }
+        
+        .admin-sidebar {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            height: fit-content;
+        }
+        
+        .admin-content {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+        
+        .login-container {
+            max-width: 400px;
+            margin: 100px auto;
+            padding: 40px;
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .carousel-item {
+                height: 350px;
+            }
+            
+            .navbar-brand span {
+                display: none;
+            }
+            
+            .logo-placeholder {
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <div class="logo-placeholder">
+                 <img src="image/logo.JPG">"> 
+                </div>
+                <span>Sidama Regional State Planning and Development Bureau</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#departments">Departments</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#news">News</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#events">Events</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#downloads">Downloads</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="adminLink">Admin</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="mainContent">
+        <!-- Homepage -->
+        <section id="home" class="page-section">
+            <!-- Carousel -->
+            <div id="mainCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="2"></button>
+                    <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="3"></button>
+                    <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="4"></button>
+                    <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="5"></button>
+                </div>
+                
+                <div class="carousel-inner">h
+                    <div class="carousel-item active" style="background-image: url('image/John.png');">
+                        <div class="carousel-caption">
+                            <h3>Welcome to Sidama Regional State Planning and Development Bureau</h3>
+                            <p>Driving sustainable development through strategic planning and effective resource management</p>
+                        </div>
+                    </div>
+                    
+                    <div class="carousel-item" style="background-image: url('image/yona.png');">
+                        <div class="carousel-caption">
+                            <h3>Strategic Development Initiatives</h3>
+                            <p>Implementing comprehensive development plans for the Sidama region</p>
+                        </div>
+                    </div>
+                    
+                    <div class="carousel-item" style="background-image: url('image/Tsegisha.png">
+                        <div class="carousel-caption">
+                            <h3>Community Engagement and Participation</h3>
+                            <p>Working closely with communities to identify needs and development priorities</p>
+                        </div>
+                    </div>
+                    
+                    <div class="carousel-item" style="background-image: url('image/teku.png');">
+                        <div class="carousel-caption">
+                            <h3>Sustainable Development Goals</h3>
+                            <p>Aligning regional plans with national and global development agendas</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+            
+            <!-- Welcome Section -->
+            <div class="container mt-5">
+                <div class="row">
+                    <div class="col-lg-8 mx-auto text-center">
+                        <h2 class="section-header">Welcome to Our Bureau</h2>
+                        <p class="lead">The Sidama Regional State Planning and Development Bureau is the premier government institution responsible for formulating, coordinating, monitoring, and evaluating development plans, policies, and programs for the Sidama Regional State.</p>
+                        <p>Our mission is to ensure sustainable socio-economic development through evidence-based planning, efficient resource allocation, and effective implementation of development projects across all sectors.</p>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div class="row mt-5">
+                    <div class="col-md-3 col-sm-6 mb-4">
+                        <div class="card text-center h-100">
+                            <div class="card-body">
+                                <i class="bi bi-newspaper display-4 text-primary mb-3"></i>
+                                <h5 class="card-title">Latest News</h5>
+                                <p class="card-text">Stay updated with the latest announcements and developments from the bureau.</p>
+                                <a href="#news" class="btn btn-outline-primary">View News</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-3 col-sm-6 mb-4">
+                        <div class="card text-center h-100">
+                            <div class="card-body">
+                                <i class="bi bi-megaphone display-4 text-primary mb-3"></i>
+                                <h5 class="card-title">Public Notices</h5>
+                                <p class="card-text">Important notices, tenders, and announcements for the general public.</p>
+                                <a href="#news" class="btn btn-outline-primary">View Notices</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-3 col-sm-6 mb-4">
+                        <div class="card text-center h-100">
+                            <div class="card-body">
+                                <i class="bi bi-file-earmark-text display-4 text-primary mb-3"></i>
+                                <h5 class="card-title">Reports</h5>
+                                <p class="card-text">Access annual reports, development plans, and progress updates.</p>
+                                <a href="#downloads" class="btn btn-outline-primary">View Reports</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-3 col-sm-6 mb-4">
+                        <div class="card text-center h-100">
+                            <div class="card-body">
+                                <i class="bi bi-download display-4 text-primary mb-3"></i>
+                                <h5 class="card-title">Downloads</h5>
+                                <p class="card-text">Download official documents, forms, guidelines, and publications.</p>
+                                <a href="#downloads" class="btn btn-outline-primary">View Downloads</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Departments Page -->
+        <section id="departments" class="page-section container mt-5" style="display: none;">
+            <h2 class="section-header">Our Departments</h2>
+            <p class="lead mb-5">The bureau is organized into several specialized departments, each focusing on key areas of planning and development.</p>
+            
+            <div class="row" id="departmentsList">
+                <!-- Departments will be loaded dynamically -->
+            </div>
+        </section>
+        
+        <!-- News & Events -->
+        <section id="news" class="page-section container mt-5" style="display: none;">
+            <h2 class="section-header">News & Announcements</h2>
+            
+            <div class="row">
+                <div class="col-lg-8">
+                    <div id="newsList">
+                        <!-- News items will be loaded dynamically -->
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="card">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">Upcoming Events</h5>
+                        </div>
+                        <div class="card-body" id="upcomingEvents">
+                            <!-- Events will be loaded dynamically -->
+                        </div>
+                    </div>
+                    
+                    <div class="card mt-4">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">Public Notices</h5>
+                        </div>
+                        <div class="card-body" id="publicNotices">
+                            <!-- Notices will be loaded dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Events Page -->
+        <section id="events" class="page-section container mt-5" style="display: none;">
+            <h2 class="section-header">Events Calendar</h2>
+            
+            <div class="row" id="eventsList">
+                <!-- Events will be loaded dynamically -->
+            </div>
+        </section>
+        
+        <!-- Downloads Section -->
+        <section id="downloads" class="page-section container mt-5" style="display: none;">
+            <h2 class="section-header">Downloads</h2>
+            
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <input type="text" class="form-control" id="searchDocuments" placeholder="Search documents...">
+                </div>
+                <div class="col-md-6">
+                    <select class="form-control" id="filterCategory">
+                        <option value="all">All Categories</option>
+                        <option value="reports">Reports</option>
+                        <option value="plans">Plans</option>
+                        <option value="policies">Policies</option>
+                        <option value="guidelines">Guidelines</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="row" id="documentsList">
+                <!-- Documents will be loaded dynamically -->
+            </div>
+        </section>
+        
+        <!-- About Us Page -->
+        <section id="about" class="page-section container mt-5" style="display: none;">
+            <h2 class="section-header">About Us</h2>
+            
+            <div class="row">
+                <div class="col-lg-8">
+                    <h3 class="mb-4">Our Mission</h3>
+                    <p>To formulate, coordinate, monitor, and evaluate development plans, policies, and programs for the Sidama Regional State, ensuring sustainable socio-economic development through evidence-based planning and efficient resource allocation.</p>
+                    
+                    <h3 class="mt-5 mb-4">Our Vision</h3>
+                    <p>To become a center of excellence in regional planning and development, contributing to the transformation of Sidama into a prosperous, inclusive, and sustainable region.</p>
+                    
+                    <h3 class="mt-5 mb-4">Our Mandate</h3>
+                    <ul>
+                        <li>Formulate regional development plans, policies, and strategies</li>
+                        <li>Coordinate development programs and projects across sectors</li>
+                        <li>Monitor and evaluate implementation of development plans</li>
+                        <li>Mobilize and allocate development resources efficiently</li>
+                        <li>Conduct research and analysis to inform planning decisions</li>
+                        <li>Build capacity for planning and development management</li>
+                    </ul>
+                    
+                    <h3 class="mt-5 mb-4">Organizational Structure</h3>
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead class="table-primary">
+                                <tr>
+                                    <th>Department</th>
+                                    <th>Responsibility</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Planning Department</td>
+                                    <td>Formulation of development plans and policies</td>
+                                </tr>
+                                <tr>
+                                    <td>Monitoring & Evaluation</td>
+                                    <td>Tracking implementation and impact of programs</td>
+                                </tr>
+                                <tr>
+                                    <td>Resource Mobilization</td>
+                                    <td>Securing funding and resources for development</td>
+                                </tr>
+                                <tr>
+                                    <td>Research & Statistics</td>
+                                    <td>Data collection, analysis, and research</td>
+                                </tr>
+                                <tr>
+                                    <td>Project Coordination</td>
+                                    <td>Overseeing implementation of development projects</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="card">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">Contact Information</h5>
+                        </div>
+                        <div class="card-body">
+                            <p><i class="bi bi-geo-alt-fill me-2"></i> <strong>Address:</strong><br> Sidama Regional State Planning and Development Bureau<br> Hawassa, Sidama Regional State<br> Ethiopia</p>
+                            
+                            <p><i class="bi bi-telephone-fill me-2"></i> <strong>Phone:</strong><br> +251-46-XXX-XXXX</p>
+                            
+                            <p><i class="bi bi-envelope-fill me-2"></i> <strong>Email:</strong><br> info@sidamaplanning.gov.et</p>
+                            
+                            <p><i class="bi bi-clock-fill me-2"></i> <strong>Working Hours:</strong><br> Monday - Friday: 8:30 AM - 5:30 PM</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card mt-4">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Need Assistance?</h5>
+                            <p class="card-text">Contact our help desk for support with documents, information, or services.</p>
+                            <a href="#" class="btn btn-primary">Contact Support</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Admin Login -->
+        <section id="adminLogin" class="page-section" style="display: none;">
+            <div class="login-container">
+                <h2 class="text-center mb-4">Admin Login</h2>
+                <form id="loginForm">
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Username</label>
+                        <input type="text" class="form-control" id="username" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="password" required>
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">Login</button>
+                    </div>
+                    <div class="mt-3 text-center">
+                        <p class="text-muted">Default credentials: admin / password123</p>
+                    </div>
+                </form>
+            </div>
+        </section>
+        
+        <!-- Admin Panel -->
+        <section id="adminPanel" class="page-section" style="display: none;">
+            <div class="admin-container">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-3">
+                            <div class="admin-sidebar">
+                                <h4 class="mb-4">Admin Dashboard</h4>
+                                <div class="list-group">
+                                    <a href="#" class="list-group-item list-group-item-action active" data-admin-section="dashboard">Dashboard</a>
+                                    <a href="#" class="list-group-item list-group-item-action" data-admin-section="news">Manage News</a>
+                                    <a href="#" class="list-group-item list-group-item-action" data-admin-section="events">Manage Events</a>
+                                    <a href="#" class="list-group-item list-group-item-action" data-admin-section="documents">Manage Documents</a>
+                                    <a href="#" class="list-group-item list-group-item-action" data-admin-section="carousel">Manage Carousel</a>
+                                    <a href="#" class="list-group-item list-group-item-action" data-admin-section="messages">View Messages</a>
+                                    <a href="#" class="list-group-item list-group-item-action" data-admin-section="settings">Settings</a>
+                                </div>
+                                <div class="mt-4">
+                                    <button id="logoutBtn" class="btn btn-outline-danger w-100">Logout</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-9">
+                            <div class="admin-content">
+                                <div id="adminDashboard">
+                                    <h3>Welcome, Administrator</h3>
+                                    <p>Use the sidebar to manage website content.</p>
+                                    
+                                    <div class="row mt-4">
+                                        <div class="col-md-3">
+                                            <div class="card text-center">
+                                                <div class="card-body">
+                                                    <h5 id="newsCount" class="card-title">0</h5>
+                                                    <p class="card-text">News Items</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="card text-center">
+                                                <div class="card-body">
+                                                    <h5 id="eventsCount" class="card-title">0</h5>
+                                                    <p class="card-text">Upcoming Events</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="card text-center">
+                                                <div class="card-body">
+                                                    <h5 id="documentsCount" class="card-title">0</h5>
+                                                    <p class="card-text">Documents</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="card text-center">
+                                                <div class="card-body">
+                                                    <h5 id="messagesCount" class="card-title">0</h5>
+                                                    <p class="card-text">Messages</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Admin sections will be loaded dynamically -->
+                                <div id="adminSections"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5>Sidama Regional State Planning and Development Bureau</h5>
+                    <p class="mt-3">Driving sustainable development through strategic planning and effective resource management.</p>
+                    <div class="social-icons mt-4">
+                        <a href="#"><i class="bi bi-facebook text-white"></i></a>
+                        <a href="#"><i class="bi bi-twitter text-white"></i></a>
+                        <a href="#"><i class="bi bi-youtube text-white"></i></a>
+                        <a href="#"><i class="bi bi-linkedin text-white"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Quick Links</h5>
+                    <div class="footer-links">
+                        <a href="#home">Home</a>
+                        <a href="#departments">Departments</a>
+                        <a href="#news">News</a>
+                        <a href="#events">Events</a>
+                        <a href="#downloads">Downloads</a>
+                        <a href="#about">About Us</a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Resources</h5>
+                    <div class="footer-links">
+                        <a href="#downloads">Reports</a>
+                        <a href="#downloads">Plans</a>
+                        <a href="#downloads">Policies</a>
+                        <a href="#downloads">Guidelines</a>
+                        <a href="#news">Announcements</a>
+                        <a href="#news">Public Notices</a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Contact Us</h5>
+                    <p><i class="bi bi-geo-alt me-2"></i> Hawassa, Sidama Regional State, Ethiopia</p>
+                    <p><i class="bi bi-telephone me-2"></i> +251-46-XXX-XXXX</p>
+                    <p><i class="bi bi-envelope me-2"></i> info@sidamaplanning.gov.et</p>
+                </div>
+            </div>
+            
+            <hr class="bg-white">
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <p>&copy; <span id="currentYear"></span> Sidama Regional State Planning and Development Bureau. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>Developed by <strong>Front-End Solutions Team</strong></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script>
+        // Data storage and initialization
+        const AppData = {
+            // Default admin credentials
+            adminCredentials: {
+                username: "admin",
+                password: "password123"
+            },
+            
+            // Carousel data
+            carouselItems: [
+                {
+                    id: 1,
+                    title: "Welcome to Sidama Regional State Planning and Development Bureau",
+                    description: "Driving sustainable development through strategic planning and effective resource management",
+                    imageUrl: "https://via.placeholder.com/1200x500/003366/ffffff?text=Sidama+Regional+State+Planning+and+Development",
+                    active: true
+                },
+                {
+                    id: 2,
+                    title: "Strategic Development Initiatives",
+                    description: "Implementing comprehensive development plans for the Sidama region",
+                    imageUrl: "https://via.placeholder.com/1200x500/00509e/ffffff?text=Strategic+Development+Initiatives",
+                    active: true
+                },
+                {
+                    id: 3,
+                    title: "Community Engagement and Participation",
+                    description: "Working closely with communities to identify needs and development priorities",
+                    imageUrl: "https://via.placeholder.com/1200x500/003366/ffffff?text=Community+Engagement+and+Participation",
+                    active: true
+                },
+                {
+                    id: 4,
+                    title: "Sustainable Development Goals",
+                    description: "Aligning regional plans with national and global development agendas",
+                    imageUrl: "https://via.placeholder.com/1200x500/00509e/ffffff?text=Sustainable+Development+Goals",
+                    active: true
+                }
+            ],
+            
+            // Sample departments data
+            departments: [
+                {
+                    id: 1,
+                    name: "Planning Department",
+                    description: "Responsible for formulating regional development plans, policies, and strategies in alignment with national and regional priorities.",
+                    contact: "planning@sidamaplanning.gov.et",
+                    documents: ["Regional Development Plan 2023-2027", "Annual Plan 2024"]
+                },
+                {
+                    id: 2,
+                    name: "Monitoring & Evaluation",
+                    description: "Tracks implementation progress, evaluates impact of development programs, and provides feedback for improvement.",
+                    contact: "monitoring@sidamaplanning.gov.et",
+                    documents: ["Quarterly Progress Report Q1 2024", "Annual Performance Report 2023"]
+                },
+                {
+                    id: 3,
+                    name: "Resource Mobilization",
+                    description: "Secures funding and resources for development projects from government, donors, and private sector.",
+                    contact: "resources@sidamaplanning.gov.et",
+                    documents: ["Resource Mobilization Strategy", "Donor Engagement Guidelines"]
+                },
+                {
+                    id: 4,
+                    name: "Research & Statistics",
+                    description: "Collects, analyzes, and disseminates data to inform evidence-based planning and decision-making.",
+                    contact: "research@sidamaplanning.gov.et",
+                    documents: ["Socio-economic Survey 2023", "Statistical Abstract 2023"]
+                },
+                {
+                    id: 5,
+                    name: "Project Coordination",
+                    description: "Oversees implementation of development projects across sectors, ensuring quality and timely completion.",
+                    contact: "projects@sidamaplanning.gov.et",
+                    documents: ["Project Implementation Manual", "Project Portfolio 2024"]
+                },
+                {
+                    id: 6,
+                    name: "Capacity Building",
+                    description: "Builds capacity of government staff and stakeholders in planning, implementation, and monitoring.",
+                    contact: "capacity@sidamaplanning.gov.et",
+                    documents: ["Capacity Development Strategy", "Training Calendar 2024"]
+                }
+            ],
+            
+            // Sample news data
+            news: [
+                {
+                    id: 1,
+                    title: "Regional Development Plan 2024-2028 Launched",
+                    date: "2024-03-15",
+                    category: "Announcement",
+                    content: "The Sidama Regional State has officially launched its five-year development plan for 2024-2028, focusing on sustainable economic growth, social inclusion, and environmental protection.",
+                    attachments: ["Development_Plan_2024-2028.pdf"]
+                },
+                {
+                    id: 2,
+                    title: "Public Consultation on Urban Development Policy",
+                    date: "2024-03-10",
+                    category: "Public Notice",
+                    content: "The bureau is organizing public consultations on the draft Urban Development Policy. All stakeholders are invited to participate and provide feedback.",
+                    attachments: ["Urban_Policy_Draft.pdf", "Consultation_Schedule.pdf"]
+                },
+                {
+                    id: 3,
+                    title: "Annual Performance Report 2023 Published",
+                    date: "2024-02-28",
+                    category: "Report",
+                    content: "The bureau has published its Annual Performance Report for 2023, detailing achievements, challenges, and lessons learned in implementing development programs.",
+                    attachments: ["Annual_Report_2023.pdf"]
+                }
+            ],
+            
+            // Sample events data
+            events: [
+                {
+                    id: 1,
+                    title: "Stakeholder Forum on Climate Resilience",
+                    date: "2024-04-10",
+                    venue: "Hawassa Conference Center",
+                    description: "A forum to discuss strategies for building climate resilience in the Sidama region, with participation from government, NGOs, and communities.",
+                    category: "Forum"
+                },
+                {
+                    id: 2,
+                    title: "Training on Project Management",
+                    date: "2024-04-15",
+                    venue: "Bureau Training Hall",
+                    description: "A three-day training workshop for government staff on modern project management techniques and tools.",
+                    category: "Training"
+                },
+                {
+                    id: 3,
+                    title: "Public Hearing on Budget Allocation",
+                    date: "2024-04-20",
+                    venue: "Regional Council Hall",
+                    description: "A public hearing to discuss the proposed budget allocation for development projects in the 2024/25 fiscal year.",
+                    category: "Public Hearing"
+                }
+            ],
+            
+            // Sample documents data
+            documents: [
+                {
+                    id: 1,
+                    title: "Sidama Regional Development Plan 2024-2028",
+                    category: "plans",
+                    format: "PDF",
+                    size: "4.2 MB",
+                    date: "2024-03-15",
+                    downloads: 245
+                },
+                {
+                    id: 2,
+                    title: "Annual Performance Report 2023",
+                    category: "reports",
+                    format: "PDF",
+                    size: "3.1 MB",
+                    date: "2024-02-28",
+                    downloads: 189
+                },
+                {
+                    id: 3,
+                    title: "Urban Development Policy Draft",
+                    category: "policies",
+                    format: "DOCX",
+                    size: "1.8 MB",
+                    date: "2024-03-05",
+                    downloads: 156
+                },
+                {
+                    id: 4,
+                    title: "Project Implementation Guidelines",
+                    category: "guidelines",
+                    format: "PDF",
+                    size: "2.5 MB",
+                    date: "2024-01-20",
+                    downloads: 203
+                },
+                {
+                    id: 5,
+                    title: "Socio-economic Survey 2023",
+                    category: "reports",
+                    format: "PDF",
+                    size: "5.7 MB",
+                    date: "2024-02-10",
+                    downloads: 167
+                },
+                {
+                    id: 6,
+                    title: "Quarterly Progress Report Q1 2024",
+                    category: "reports",
+                    format: "XLSX",
+                    size: "1.2 MB",
+                    date: "2024-04-01",
+                    downloads: 98
+                }
+            ],
+            
+            // Sample messages
+            messages: [
+                {
+                    id: 1,
+                    name: "Abebe Tesfaye",
+                    email: "abebe.t@example.com",
+                    subject: "Request for Development Plan",
+                    message: "Hello, I would like to request a copy of the latest regional development plan for research purposes.",
+                    date: "2024-03-18",
+                    read: false
+                },
+                {
+                    id: 2,
+                    name: "Mekdes Haile",
+                    email: "mekdes.h@example.com",
+                    subject: "Partnership Inquiry",
+                    message: "Our NGO is interested in partnering with your bureau on community development projects. Could we schedule a meeting?",
+                    date: "2024-03-15",
+                    read: true
+                }
+            ],
+            
+            // Initialize data from localStorage or use defaults
+            init: function() {
+                // Check if data exists in localStorage
+                if (localStorage.getItem('sidamaBureauData')) {
+                    const savedData = JSON.parse(localStorage.getItem('sidamaBureauData'));
+                    this.carouselItems = savedData.carouselItems || this.carouselItems;
+                    this.departments = savedData.departments || this.departments;
+                    this.news = savedData.news || this.news;
+                    this.events = savedData.events || this.events;
+                    this.documents = savedData.documents || this.documents;
+                    this.messages = savedData.messages || this.messages;
+                } else {
+                    // Save default data to localStorage
+                    this.saveData();
+                }
+                
+                // Update current year in footer
+                document.getElementById('currentYear').textContent = new Date().getFullYear();
+                
+                // Initialize the website
+                this.loadHomepage();
+                this.setupEventListeners();
+                
+                // Check if user is already logged in
+                if (sessionStorage.getItem('adminLoggedIn') === 'true') {
+                    this.showAdminPanel();
+                }
+            },
+            
+            // Save all data to localStorage
+            saveData: function() {
+                const dataToSave = {
+                    carouselItems: this.carouselItems,
+                    departments: this.departments,
+                    news: this.news,
+                    events: this.events,
+                    documents: this.documents,
+                    messages: this.messages
+                };
+                localStorage.setItem('sidamaBureauData', JSON.stringify(dataToSave));
+            },
+            
+            // Setup event listeners
+            setupEventListeners: function() {
+                // Navigation links
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const target = e.target.getAttribute('href').substring(1);
+                        this.showSection(target);
+                        
+                        // Update active nav link
+                        document.querySelectorAll('.nav-link').forEach(item => {
+                            item.classList.remove('active');
+                        });
+                        e.target.classList.add('active');
+                    });
+                });
+                
+                // Admin link
+                document.getElementById('adminLink').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    if (sessionStorage.getItem('adminLoggedIn') === 'true') {
+                        this.showAdminPanel();
+                    } else {
+                        this.showAdminLogin();
+                    }
+                });
+                
+                // Login form
+                const loginForm = document.getElementById('loginForm');
+                if (loginForm) {
+                    loginForm.addEventListener('submit', (e) => {
+                        e.preventDefault();
+                        this.handleLogin();
+                    });
+                }
+                
+                // Logout button
+                const logoutBtn = document.getElementById('logoutBtn');
+                if (logoutBtn) {
+                    logoutBtn.addEventListener('click', () => {
+                        this.handleLogout();
+                    });
+                }
+                
+                // Admin sidebar links
+                document.addEventListener('click', (e) => {
+                    if (e.target.matches('[data-admin-section]')) {
+                        e.preventDefault();
+                        const section = e.target.getAttribute('data-admin-section');
+                        this.showAdminSection(section);
+                        
+                        // Update active admin link
+                        document.querySelectorAll('.list-group-item').forEach(item => {
+                            item.classList.remove('active');
+                        });
+                        e.target.classList.add('active');
+                    }
+                });
+                
+                // Document search and filter
+                const searchInput = document.getElementById('searchDocuments');
+                const filterSelect = document.getElementById('filterCategory');
+                
+                if (searchInput) {
+                    searchInput.addEventListener('input', () => {
+                        this.filterDocuments();
+                    });
+                }
+                
+                if (filterSelect) {
+                    filterSelect.addEventListener('change', () => {
+                        this.filterDocuments();
+                    });
+                }
+                
+                // Initialize admin dashboard counts
+                this.updateAdminDashboardCounts();
+            },
+            
+            // Show specific section
+            showSection: function(sectionId) {
+                // Hide all sections
+                document.querySelectorAll('.page-section').forEach(section => {
+                    section.style.display = 'none';
+                });
+                
+                // Show requested section
+                const targetSection = document.getElementById(sectionId);
+                if (targetSection) {
+                    targetSection.style.display = 'block';
+                    
+                    // Scroll to top of section
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    
+                    // Load content for the section
+                    switch(sectionId) {
+                        case 'departments':
+                            this.loadDepartments();
+                            break;
+                        case 'news':
+                            this.loadNews();
+                            this.loadEventsSidebar();
+                            this.loadNoticesSidebar();
+                            break;
+                        case 'events':
+                            this.loadEventsPage();
+                            break;
+                        case 'downloads':
+                            this.loadDocuments();
+                            break;
+                        case 'about':
+                            // About page is static
+                            break;
+                        case 'home':
+                            this.loadHomepage();
+                            break;
+                    }
+                }
+            },
+            
+            // Show admin login
+            showAdminLogin: function() {
+                this.showSection('adminLogin');
+            },
+            
+            // Show admin panel
+            showAdminPanel: function() {
+                this.showSection('adminPanel');
+                this.showAdminSection('dashboard');
+            },
+            
+            // Show specific admin section
+            showAdminSection: function(section) {
+                // Hide admin dashboard
+                document.getElementById('adminDashboard').style.display = 'none';
+                
+                // Clear previous admin section content
+                const adminSections = document.getElementById('adminSections');
+                adminSections.innerHTML = '';
+                adminSections.style.display = 'block';
+                
+                // Load the requested admin section
+                switch(section) {
+                    case 'dashboard':
+                        document.getElementById('adminDashboard').style.display = 'block';
+                        adminSections.style.display = 'none';
+                        this.updateAdminDashboardCounts();
+                        break;
+                    case 'news':
+                        this.loadAdminNews();
+                        break;
+                    case 'events':
+                        this.loadAdminEvents();
+                        break;
+                    case 'documents':
+                        this.loadAdminDocuments();
+                        break;
+                    case 'carousel':
+                        this.loadAdminCarousel();
+                        break;
+                    case 'messages':
+                        this.loadAdminMessages();
+                        break;
+                    case 'settings':
+                        this.loadAdminSettings();
+                        break;
+                }
+            },
+            
+            // Handle login
+            handleLogin: function() {
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+                
+                if (username === this.adminCredentials.username && password === this.adminCredentials.password) {
+                    sessionStorage.setItem('adminLoggedIn', 'true');
+                    this.showAdminPanel();
+                } else {
+                    alert('Invalid username or password. Please try again.');
+                }
+            },
+            
+            // Handle logout
+            handleLogout: function() {
+                sessionStorage.removeItem('adminLoggedIn');
+                this.showSection('home');
+                
+                // Update nav links
+                document.querySelectorAll('.nav-link').forEach(item => {
+                    item.classList.remove('active');
+                });
+                document.querySelector('.nav-link[href="#home"]').classList.add('active');
+            },
+            
+            // Load homepage content
+            loadHomepage: function() {
+                // Carousel is already in the HTML
+                // Quick links are already in the HTML
+                // Welcome section is already in the HTML
+            },
+            
+            // Load departments page
+            loadDepartments: function() {
+                const container = document.getElementById('departmentsList');
+                if (!container) return;
+                
+                let html = '';
+                this.departments.forEach(dept => {
+                    html += `
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">${dept.name}</h5>
+                                <p class="card-text">${dept.description}</p>
+                                <p><strong>Contact:</strong> ${dept.contact}</p>
+                                <h6 class="mt-3">Available Documents:</h6>
+                                <ul class="list-unstyled">
+                                    ${dept.documents.map(doc => `<li><i class="bi bi-file-earmark me-2"></i>${doc}</li>`).join('')}
+                                </ul>
+                            </div>
+                            <div class="card-footer bg-transparent">
+                                <a href="#downloads" class="btn btn-sm btn-outline-primary">View Documents</a>
+                            </div>
+                        </div>
+                    </div>
+                    `;
+                });
+                
+                container.innerHTML = html;
+            },
+            
+            // Load news page
+            loadNews: function() {
+                const container = document.getElementById('newsList');
+                if (!container) return;
+                
+                let html = '';
+                this.news.forEach(item => {
+                    html += `
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h5 class="card-title mb-0">${item.title}</h5>
+                                <span class="badge bg-primary">${item.category}</span>
+                            </div>
+                            <p class="card-text">${item.content}</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <small class="text-muted">Published: ${item.date}</small>
+                                <div>
+                                    ${item.attachments && item.attachments.length > 0 ? 
+                                        `<button class="btn btn-sm btn-outline-primary" onclick="AppData.downloadFile('${item.attachments[0]}')">
+                                            <i class="bi bi-download me-1"></i>Download
+                                        </button>` : 
+                                        ''
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    `;
+                });
+                
+                container.innerHTML = html;
+            },
+            
+            // Load events sidebar
+            loadEventsSidebar: function() {
+                const container = document.getElementById('upcomingEvents');
+                if (!container) return;
+                
+                let html = '';
+                this.events.forEach(event => {
+                    html += `
+                    <div class="mb-3 pb-3 border-bottom">
+                        <h6>${event.title}</h6>
+                        <p class="mb-1"><i class="bi bi-calendar me-1"></i> ${event.date}</p>
+                        <p class="mb-1"><i class="bi bi-geo-alt me-1"></i> ${event.venue}</p>
+                        <a href="#events" class="btn btn-sm btn-outline-primary mt-2">View Details</a>
+                    </div>
+                    `;
+                });
+                
+                container.innerHTML = html;
+            },
+            
+            // Load notices sidebar
+            loadNoticesSidebar: function() {
+                const container = document.getElementById('publicNotices');
+                if (!container) return;
+                
+                // Filter news items that are notices
+                const notices = this.news.filter(item => item.category === 'Public Notice');
+                
+                let html = '';
+                notices.forEach(notice => {
+                    html += `
+                    <div class="mb-3 pb-3 border-bottom">
+                        <h6>${notice.title}</h6>
+                        <p class="small">${notice.date}</p>
+                        <a href="#news" class="btn btn-sm btn-outline-primary">Read More</a>
+                    </div>
+                    `;
+                });
+                
+                container.innerHTML = html;
+            },
+            
+            // Load events page
+            loadEventsPage: function() {
+                const container = document.getElementById('eventsList');
+                if (!container) return;
+                
+                let html = '';
+                this.events.forEach(event => {
+                    html += `
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <span class="badge bg-primary mb-2">${event.category}</span>
+                                <h5 class="card-title">${event.title}</h5>
+                                <p class="card-text">${event.description}</p>
+                                <div class="mt-3">
+                                    <p><i class="bi bi-calendar me-2"></i> <strong>Date:</strong> ${event.date}</p>
+                                    <p><i class="bi bi-geo-alt me-2"></i> <strong>Venue:</strong> ${event.venue}</p>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-transparent">
+                                <button class="btn btn-sm btn-outline-primary">Add to Calendar</button>
+                            </div>
+                        </div>
+                    </div>
+                    `;
+                });
+                
+                container.innerHTML = html;
+            },
+            
+            // Load documents page
+            loadDocuments: function() {
+                const container = document.getElementById('documentsList');
+                if (!container) return;
+                
+                let html = '';
+                this.documents.forEach(doc => {
+                    html += `
+                    <div class="col-md-6 col-lg-4 document-item" data-category="${doc.category}">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <h5 class="card-title">${doc.title}</h5>
+                                    <span class="badge bg-secondary">${doc.format}</span>
+                                </div>
+                                <div class="mb-3">
+                                    <span class="badge bg-info">${doc.category.charAt(0).toUpperCase() + doc.category.slice(1)}</span>
+                                </div>
+                                <p class="card-text">
+                                    <small class="text-muted">
+                                        <i class="bi bi-calendar me-1"></i> ${doc.date} |
+                                        <i class="bi bi-download me-1"></i> ${doc.downloads} downloads |
+                                        <i class="bi bi-file-earmark me-1"></i> ${doc.size}
+                                    </small>
+                                </p>
+                            </div>
+                            <div class="card-footer bg-transparent">
+                                <button class="btn btn-sm btn-primary" onclick="AppData.downloadFile('${doc.title}.${doc.format.toLowerCase()}')">
+                                    <i class="bi bi-download me-1"></i> Download
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    `;
+                });
+                
+                container.innerHTML = html;
+            },
+            
+            // Filter documents based on search and category
+            filterDocuments: function() {
+                const searchTerm = document.getElementById('searchDocuments').value.toLowerCase();
+                const categoryFilter = document.getElementById('filterCategory').value;
+                
+                document.querySelectorAll('.document-item').forEach(item => {
+                    const title = item.querySelector('.card-title').textContent.toLowerCase();
+                    const category = item.getAttribute('data-category');
+                    
+                    const matchesSearch = title.includes(searchTerm);
+                    const matchesCategory = categoryFilter === 'all' || category === categoryFilter;
+                    
+                    if (matchesSearch && matchesCategory) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            },
+            
+            // Load admin news management
+            loadAdminNews: function() {
+                const container = document.getElementById('adminSections');
+                
+                let html = `
+                <h3>Manage News & Announcements</h3>
+                <button class="btn btn-success mb-3" onclick="AppData.showAddNewsForm()">
+                    <i class="bi bi-plus-circle me-1"></i> Add New News Item
+                </button>
+                
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminNewsTable">
+                        </tbody>
+                    </table>
+                </div>
+                `;
+                
+                container.innerHTML = html;
+                
+                // Populate the table
+                this.populateAdminNewsTable();
+            },
+            
+            // Populate admin news table
+            populateAdminNewsTable: function() {
+                const container = document.getElementById('adminNewsTable');
+                if (!container) return;
+                
+                let html = '';
+                this.news.forEach(item => {
+                    html += `
+                    <tr>
+                        <td>${item.title}</td>
+                        <td><span class="badge bg-primary">${item.category}</span></td>
+                        <td>${item.date}</td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-primary me-2" onclick="AppData.editNewsItem(${item.id})">
+                                <i class="bi bi-pencil"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger" onclick="AppData.deleteNewsItem(${item.id})">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    `;
+                });
+                
+                container.innerHTML = html;
+            },
+            
+            // Show add news form
+            showAddNewsForm: function() {
+                const container = document.getElementById('adminSections');
+                
+                const html = `
+                <h3>Add New News Item</h3>
+                <form id="addNewsForm">
+                    <div class="mb-3">
+                        <label for="newsTitle" class="form-label">Title</label>
+                        <input type="text" class="form-control" id="newsTitle" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="newsCategory" class="form-label">Category</label>
+                        <select class="form-control" id="newsCategory" required>
+                            <option value="Announcement">Announcement</option>
+                            <option value="Public Notice">Public Notice</option>
+                            <option value="Report">Report</option>
+                            <option value="Update">Update</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="newsDate" class="form-label">Date</label>
+                        <input type="date" class="form-control" id="newsDate" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="newsContent" class="form-label">Content</label>
+                        <textarea class="form-control" id="newsContent" rows="5" required></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="newsAttachments" class="form-label">Attachments (comma separated)</label>
+                        <input type="text" class="form-control" id="newsAttachments" placeholder="file1.pdf, file2.docx">
+                    </div>
+                    
+                    <div class="d-flex justify-content-between">
+                        <button type="button" class="btn btn-secondary" onclick="AppData.loadAdminNews()">Cancel</button>
+                        <button type="button" class="btn btn-primary" onclick="AppData.saveNewsItem()">Save News Item</button>
+                    </div>
+                </form>
+                `;
+                
+                container.innerHTML = html;
+                
+                // Set today's date as default
+                document.getElementById('newsDate').value = new Date().toISOString().split('T')[0];
+            },
+            
+            // Save news item
+            saveNewsItem: function() {
+                const title = document.getElementById('newsTitle').value;
+                const category = document.getElementById('newsCategory').value;
+                const date = document.getElementById('newsDate').value;
+                const content = document.getElementById('newsContent').value;
+                const attachments = document.getElementById('newsAttachments').value 
+                    ? document.getElementById('newsAttachments').value.split(',').map(f => f.trim())
+                    : [];
+                
+                if (!title || !date || !content) {
+                    alert('Please fill in all required fields');
+                    return;
+                }
+                
+                const newItem = {
+                    id: this.news.length > 0 ? Math.max(...this.news.map(n => n.id)) + 1 : 1,
+                    title: title,
+                    category: category,
+                    date: date,
+                    content: content,
+                    attachments: attachments
+                };
+                
+                this.news.push(newItem);
+                this.saveData();
+                this.loadAdminNews();
+                
+                alert('News item added successfully!');
+            },
+            
+            // Edit news item
+            editNewsItem: function(id) {
+                const item = this.news.find(n => n.id === id);
+                if (!item) return;
+                
+                const container = document.getElementById('adminSections');
+                
+                const html = `
+                <h3>Edit News Item</h3>
+                <form id="editNewsForm">
+                    <div class="mb-3">
+                        <label for="editNewsTitle" class="form-label">Title</label>
+                        <input type="text" class="form-control" id="editNewsTitle" value="${item.title}" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="editNewsCategory" class="form-label">Category</label>
+                        <select class="form-control" id="editNewsCategory" required>
+                            <option value="Announcement" ${item.category === 'Announcement' ? 'selected' : ''}>Announcement</option>
+                            <option value="Public Notice" ${item.category === 'Public Notice' ? 'selected' : ''}>Public Notice</option>
+                            <option value="Report" ${item.category === 'Report' ? 'selected' : ''}>Report</option>
+                            <option value="Update" ${item.category === 'Update' ? 'selected' : ''}>Update</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="editNewsDate" class="form-label">Date</label>
+                        <input type="date" class="form-control" id="editNewsDate" value="${item.date}" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="editNewsContent" class="form-label">Content</label>
+                        <textarea class="form-control" id="editNewsContent" rows="5" required>${item.content}</textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="editNewsAttachments" class="form-label">Attachments (comma separated)</label>
+                        <input type="text" class="form-control" id="editNewsAttachments" value="${item.attachments ? item.attachments.join(', ') : ''}">
+                    </div>
+                    
+                    <div class="d-flex justify-content-between">
+                        <button type="button" class="btn btn-secondary" onclick="AppData.loadAdminNews()">Cancel</button>
+                        <button type="button" class="btn btn-primary" onclick="AppData.updateNewsItem(${id})">Update News Item</button>
+                    </div>
+                </form>
+                `;
+                
+                container.innerHTML = html;
+            },
+            
+            // Update news item
+            updateNewsItem: function(id) {
+                const title = document.getElementById('editNewsTitle').value;
+                const category = document.getElementById('editNewsCategory').value;
+                const date = document.getElementById('editNewsDate').value;
+                const content = document.getElementById('editNewsContent').value;
+                const attachments = document.getElementById('editNewsAttachments').value 
+                    ? document.getElementById('editNewsAttachments').value.split(',').map(f => f.trim())
+                    : [];
+                
+                if (!title || !date || !content) {
+                    alert('Please fill in all required fields');
+                    return;
+                }
+                
+                const index = this.news.findIndex(n => n.id === id);
+                if (index === -1) return;
+                
+                this.news[index] = {
+                    id: id,
+                    title: title,
+                    category: category,
+                    date: date,
+                    content: content,
+                    attachments: attachments
+                };
+                
+                this.saveData();
+                this.loadAdminNews();
+                
+                alert('News item updated successfully!');
+            },
+            
+            // Delete news item
+            deleteNewsItem: function(id) {
+                if (confirm('Are you sure you want to delete this news item?')) {
+                    this.news = this.news.filter(n => n.id !== id);
+                    this.saveData();
+                    this.loadAdminNews();
+                    alert('News item deleted successfully!');
+                }
+            },
+            
+            // Load admin events management
+            loadAdminEvents: function() {
+                const container = document.getElementById('adminSections');
+                
+                let html = `
+                <h3>Manage Events</h3>
+                <button class="btn btn-success mb-3" onclick="AppData.showAddEventForm()">
+                    <i class="bi bi-plus-circle me-1"></i> Add New Event
+                </button>
+                
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Date</th>
+                                <th>Venue</th>
+                                <th>Category</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminEventsTable">
+                        </tbody>
+                    </table>
+                </div>
+                `;
+                
+                container.innerHTML = html;
+                
+                // Populate the table
+                this.populateAdminEventsTable();
+            },
+            
+            // Show add event form
+            showAddEventForm: function() {
+                const container = document.getElementById('adminSections');
+                
+                const html = `
+                <h3>Add New Event</h3>
+                <form id="addEventForm">
+                    <div class="mb-3">
+                        <label for="eventTitle" class="form-label">Event Title</label>
+                        <input type="text" class="form-control" id="eventTitle" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="eventDate" class="form-label">Date</label>
+                        <input type="date" class="form-control" id="eventDate" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="eventVenue" class="form-label">Venue</label>
+                        <input type="text" class="form-control" id="eventVenue" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="eventCategory" class="form-label">Category</label>
+                        <select class="form-control" id="eventCategory" required>
+                            <option value="Forum">Forum</option>
+                            <option value="Training">Training</option>
+                            <option value="Public Hearing">Public Hearing</option>
+                            <option value="Conference">Conference</option>
+                            <option value="Workshop">Workshop</option>
+                            <option value="Meeting">Meeting</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="eventDescription" class="form-label">Description</label>
+                        <textarea class="form-control" id="eventDescription" rows="4" required></textarea>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between">
+                        <button type="button" class="btn btn-secondary" onclick="AppData.loadAdminEvents()">Cancel</button>
+                        <button type="button" class="btn btn-primary" onclick="AppData.saveEvent()">Save Event</button>
+                    </div>
+                </form>
+                `;
+                
+                container.innerHTML = html;
+                
+                // Set today's date as default
+                document.getElementById('eventDate').value = new Date().toISOString().split('T')[0];
+            },
+            
+            // Save event
+            saveEvent: function() {
+                const title = document.getElementById('eventTitle').value;
+                const date = document.getElementById('eventDate').value;
+                const venue = document.getElementById('eventVenue').value;
+                const category = document.getElementById('eventCategory').value;
+                const description = document.getElementById('eventDescription').value;
+                
+                if (!title || !date || !venue || !description) {
+                    alert('Please fill in all required fields');
+                    return;
+                }
+                
+                const newEvent = {
+                    id: this.events.length > 0 ? Math.max(...this.events.map(e => e.id)) + 1 : 1,
+                    title: title,
+                    date: date,
+                    venue: venue,
+                    category: category,
+                    description: description
+                };
+                
+                this.events.push(newEvent);
+                this.saveData();
+                this.loadAdminEvents();
+                
+                alert('Event added successfully!');
+            },
+            
+            // Populate admin events table
+            populateAdminEventsTable: function() {
+                const container = document.getElementById('adminEventsTable');
+                if (!container) return;
+                
+                let html = '';
+                this.events.forEach(event => {
+                    html += `
+                    <tr>
+                        <td>${event.title}</td>
+                        <td>${event.date}</td>
+                        <td>${event.venue}</td>
+                        <td><span class="badge bg-primary">${event.category}</span></td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-primary me-2" onclick="AppData.editEvent(${event.id})">
+                                <i class="bi bi-pencil"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger" onclick="AppData.deleteEvent(${event.id})">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    `;
+                });
+                
+                container.innerHTML = html;
+            },
+            
+            // Edit event
+            editEvent: function(id) {
+                const event = this.events.find(e => e.id === id);
+                if (!event) return;
+                
+                const container = document.getElementById('adminSections');
+                
+                const html = `
+                <h3>Edit Event</h3>
+                <form id="editEventForm">
+                    <div class="mb-3">
+                        <label for="editEventTitle" class="form-label">Event Title</label>
+                        <input type="text" class="form-control" id="editEventTitle" value="${event.title}" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="editEventDate" class="form-label">Date</label>
+                        <input type="date" class="form-control" id="editEventDate" value="${event.date}" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="editEventVenue" class="form-label">Venue</label>
+                        <input type="text" class="form-control" id="editEventVenue" value="${event.venue}" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="editEventCategory" class="form-label">Category</label>
+                        <select class="form-control" id="editEventCategory" required>
+                            <option value="Forum" ${event.category === 'Forum' ? 'selected' : ''}>Forum</option>
+                            <option value="Training" ${event.category === 'Training' ? 'selected' : ''}>Training</option>
+                            <option value="Public Hearing" ${event.category === 'Public Hearing' ? 'selected' : ''}>Public Hearing</option>
+                            <option value="Conference" ${event.category === 'Conference' ? 'selected' : ''}>Conference</option>
+                            <option value="Workshop" ${event.category === 'Workshop' ? 'selected' : ''}>Workshop</option>
+                            <option value="Meeting" ${event.category === 'Meeting' ? 'selected' : ''}>Meeting</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="editEventDescription" class="form-label">Description</label>
+                        <textarea class="form-control" id="editEventDescription" rows="4" required>${event.description}</textarea>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between">
+                        <button type="button" class="btn btn-secondary" onclick="AppData.loadAdminEvents()">Cancel</button>
+                        <button type="button" class="btn btn-primary" onclick="AppData.updateEvent(${id})">Update Event</button>
+                    </div>
+                </form>
+                `;
+                
+                container.innerHTML = html;
+            },
+            
+            // Update event
+            updateEvent: function(id) {
+                const title = document.getElementById('editEventTitle').value;
+                const date = document.getElementById('editEventDate').value;
+                const venue = document.getElementById('editEventVenue').value;
+                const category = document.getElementById('editEventCategory').value;
+                const description = document.getElementById('editEventDescription').value;
+                
+                if (!title || !date || !venue || !description) {
+                    alert('Please fill in all required fields');
+                    return;
+                }
+                
+                const index = this.events.findIndex(e => e.id === id);
+                if (index === -1) return;
+                
+                this.events[index] = {
+                    id: id,
+                    title: title,
+                    date: date,
+                    venue: venue,
+                    category: category,
+                    description: description
+                };
+                
+                this.saveData();
+                this.loadAdminEvents();
+                
+                alert('Event updated successfully!');
+            },
+            
+            // Delete event
+            deleteEvent: function(id) {
+                if (confirm('Are you sure you want to delete this event?')) {
+                    this.events = this.events.filter(e => e.id !== id);
+                    this.saveData();
+                    this.loadAdminEvents();
+                    alert('Event deleted successfully!');
+                }
+            },
+            
+            // Load admin documents management
+            loadAdminDocuments: function() {
+                const container = document.getElementById('adminSections');
+                
+                let html = `
+                <h3>Manage Documents</h3>
+                <button class="btn btn-success mb-3" onclick="AppData.showAddDocumentForm()">
+                    <i class="bi bi-plus-circle me-1"></i> Add New Document
+                </button>
+                
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Format</th>
+                                <th>Date</th>
+                                <th>Downloads</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminDocumentsTable">
+                        </tbody>
+                    </table>
+                </div>
+                `;
+                
+                container.innerHTML = html;
+                
+                // Populate the table
+                this.populateAdminDocumentsTable();
+            },
+            
+            // Show add document form
+            showAddDocumentForm: function() {
+                const container = document.getElementById('adminSections');
+                
+                const html = `
+                <h3>Add New Document</h3>
+                <form id="addDocumentForm">
+                    <div class="mb-3">
+                        <label for="documentTitle" class="form-label">Document Title</label>
+                        <input type="text" class="form-control" id="documentTitle" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="documentCategory" class="form-label">Category</label>
+                        <select class="form-control" id="documentCategory" required>
+                            <option value="reports">Reports</option>
+                            <option value="plans">Plans</option>
+                            <option value="policies">Policies</option>
+                            <option value="guidelines">Guidelines</option>
+                            <option value="forms">Forms</option>
+                            <option value="manuals">Manuals</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="documentFormat" class="form-label">Format</label>
+                        <select class="form-control" id="documentFormat" required>
+                            <option value="PDF">PDF</option>
+                            <option value="DOCX">DOCX</option>
+                            <option value="XLSX">XLSX</option>
+                            <option value="PPT">PPT</option>
+                            <option value="TXT">TXT</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="documentSize" class="form-label">Size (e.g., 2.5 MB)</label>
+                        <input type="text" class="form-control" id="documentSize" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="documentDate" class="form-label">Date</label>
+                        <input type="date" class="form-control" id="documentDate" required>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between">
+                        <button type="button" class="btn btn-secondary" onclick="AppData.loadAdminDocuments()">Cancel</button>
+                        <button type="button" class="btn btn-primary" onclick="AppData.saveDocument()">Save Document</button>
+                    </div>
+                </form>
+                `;
+                
+                container.innerHTML = html;
+                
+                // Set today's date as default
+                document.getElementById('documentDate').value = new Date().toISOString().split('T')[0];
+            },
+            
+            // Save document
+            saveDocument: function() {
+                const title = document.getElementById('documentTitle').value;
+                const category = document.getElementById('documentCategory').value;
+                const format = document.getElementById('documentFormat').value;
+                const size = document.getElementById('documentSize').value;
+                const date = document.getElementById('documentDate').value;
+                
+                if (!title || !category || !format || !size || !date) {
+                    alert('Please fill in all required fields');
+                    return;
+                }
+                
+                const newDocument = {
+                    id: this.documents.length > 0 ? Math.max(...this.documents.map(d => d.id)) + 1 : 1,
+                    title: title,
+                    category: category,
+                    format: format,
+                    size: size,
+                    date: date,
+                    downloads: 0
+                };
+                
+                this.documents.push(newDocument);
+                this.saveData();
+                this.loadAdminDocuments();
+                
+                alert('Document added successfully!');
+            },
+            
+            // Populate admin documents table
+            populateAdminDocumentsTable: function() {
+                const container = document.getElementById('adminDocumentsTable');
+                if (!container) return;
+                
+                let html = '';
+                this.documents.forEach(doc => {
+                    html += `
+                    <tr>
+                        <td>${doc.title}</td>
+                        <td><span class="badge bg-info">${doc.category}</span></td>
+                        <td><span class="badge bg-secondary">${doc.format}</span></td>
+                        <td>${doc.date}</td>
+                        <td>${doc.downloads}</td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-primary me-2" onclick="AppData.editDocument(${doc.id})">
+                                <i class="bi bi-pencil"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger" onclick="AppData.deleteDocument(${doc.id})">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    `;
+                });
+                
+                container.innerHTML = html;
+            },
+            
+            // Edit document
+            editDocument: function(id) {
+                const doc = this.documents.find(d => d.id === id);
+                if (!doc) return;
+                
+                const container = document.getElementById('adminSections');
+                
+                const html = `
+                <h3>Edit Document</h3>
+                <form id="editDocumentForm">
+                    <div class="mb-3">
+                        <label for="editDocumentTitle" class="form-label">Document Title</label>
+                        <input type="text" class="form-control" id="editDocumentTitle" value="${doc.title}" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="editDocumentCategory" class="form-label">Category</label>
+                        <select class="form-control" id="editDocumentCategory" required>
+                            <option value="reports" ${doc.category === 'reports' ? 'selected' : ''}>Reports</option>
+                            <option value="plans" ${doc.category === 'plans' ? 'selected' : ''}>Plans</option>
+                            <option value="policies" ${doc.category === 'policies' ? 'selected' : ''}>Policies</option>
+                            <option value="guidelines" ${doc.category === 'guidelines' ? 'selected' : ''}>Guidelines</option>
+                            <option value="forms" ${doc.category === 'forms' ? 'selected' : ''}>Forms</option>
+                            <option value="manuals" ${doc.category === 'manuals' ? 'selected' : ''}>Manuals</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="editDocumentFormat" class="form-label">Format</label>
+                        <select class="form-control" id="editDocumentFormat" required>
+                            <option value="PDF" ${doc.format === 'PDF' ? 'selected' : ''}>PDF</option>
+                            <option value="DOCX" ${doc.format === 'DOCX' ? 'selected' : ''}>DOCX</option>
+                            <option value="XLSX" ${doc.format === 'XLSX' ? 'selected' : ''}>XLSX</option>
+                            <option value="PPT" ${doc.format === 'PPT' ? 'selected' : ''}>PPT</option>
+                            <option value="TXT" ${doc.format === 'TXT' ? 'selected' : ''}>TXT</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="editDocumentSize" class="form-label">Size (e.g., 2.5 MB)</label>
+                        <input type="text" class="form-control" id="editDocumentSize" value="${doc.size}" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="editDocumentDate" class="form-label">Date</label>
+                        <input type="date" class="form-control" id="editDocumentDate" value="${doc.date}" required>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between">
+                        <button type="button" class="btn btn-secondary" onclick="AppData.loadAdminDocuments()">Cancel</button>
+                        <button type="button" class="btn btn-primary" onclick="AppData.updateDocument(${id})">Update Document</button>
+                    </div>
+                </form>
+                `;
+                
+                container.innerHTML = html;
+            },
+            
+            // Update document
+            updateDocument: function(id) {
+                const title = document.getElementById('editDocumentTitle').value;
+                const category = document.getElementById('editDocumentCategory').value;
+                const format = document.getElementById('editDocumentFormat').value;
+                const size = document.getElementById('editDocumentSize').value;
+                const date = document.getElementById('editDocumentDate').value;
+                
+                if (!title || !category || !format || !size || !date) {
+                    alert('Please fill in all required fields');
+                    return;
+                }
+                
+                const index = this.documents.findIndex(d => d.id === id);
+                if (index === -1) return;
+                
+                this.documents[index] = {
+                    id: id,
+                    title: title,
+                    category: category,
+                    format: format,
+                    size: size,
+                    date: date,
+                    downloads: this.documents[index].downloads
+                };
+                
+                this.saveData();
+                this.loadAdminDocuments();
+                
+                alert('Document updated successfully!');
+            },
+            
+            // Delete document
+            deleteDocument: function(id) {
+                if (confirm('Are you sure you want to delete this document?')) {
+                    this.documents = this.documents.filter(d => d.id !== id);
+                    this.saveData();
+                    this.loadAdminDocuments();
+                    alert('Document deleted successfully!');
+                }
+            },
+            
+            // Load admin carousel management
+            loadAdminCarousel: function() {
+                const container = document.getElementById('adminSections');
+                
+                let html = `
+                <h3>Manage Homepage Carousel</h3>
+                <button class="btn btn-success mb-3" onclick="AppData.showAddCarouselForm()">
+                    <i class="bi bi-plus-circle me-1"></i> Add New Carousel Image
+                </button>
+                
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Title</th>
+                                <th>Description</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminCarouselTable">
+                        </tbody>
+                    </table>
+                </div>
+                `;
+                
+                container.innerHTML = html;
+                
+                // Populate the table
+                this.populateAdminCarouselTable();
+            },
+            
+            // Show add carousel form
+            showAddCarouselForm: function() {
+                const container = document.getElementById('adminSections');
+                
+                const html = `
+                <h3>Add New Carousel Image</h3>
+                <form id="addCarouselForm">
+                    <div class="mb-3">
+                        <label for="carouselTitle" class="form-label">Title</label>
+                        <input type="text" class="form-control" id="carouselTitle" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="carouselDescription" class="form-label">Description</label>
+                        <textarea class="form-control" id="carouselDescription" rows="3" required></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="carouselImageUrl" class="form-label">Image URL</label>
+                        <input type="text" class="form-control" id="carouselImageUrl" required>
+                        <small class="text-muted">Enter a valid image URL. You can use placeholder URLs like: https://via.placeholder.com/1200x500/003366/ffffff?text=Your+Text</small>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="carouselActive" checked>
+                            <label class="form-check-label" for="carouselActive">
+                                Active (Show in carousel)
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between">
+                        <button type="button" class="btn btn-secondary" onclick="AppData.loadAdminCarousel()">Cancel</button>
+                        <button type="button" class="btn btn-primary" onclick="AppData.saveCarouselItem()">Save Carousel Item</button>
+                    </div>
+                </form>
+                `;
+                
+                container.innerHTML = html;
+            },
+            
+            // Save carousel item
+            saveCarouselItem: function() {
+                const title = document.getElementById('carouselTitle').value;
+                const description = document.getElementById('carouselDescription').value;
+                const imageUrl = document.getElementById('carouselImageUrl').value;
+                const active = document.getElementById('carouselActive').checked;
+                
+                if (!title || !description || !imageUrl) {
+                    alert('Please fill in all required fields');
+                    return;
+                }
+                
+                const newCarouselItem = {
+                    id: this.carouselItems.length > 0 ? Math.max(...this.carouselItems.map(c => c.id)) + 1 : 1,
+                    title: title,
+                    description: description,
+                    imageUrl: imageUrl,
+                    active: active
+                };
+                
+                this.carouselItems.push(newCarouselItem);
+                this.saveData();
+                this.loadAdminCarousel();
+                
+                alert('Carousel item added successfully!');
+            },
+            
+            // Populate admin carousel table
+            populateAdminCarouselTable: function() {
+                const container = document.getElementById('adminCarouselTable');
+                if (!container) return;
+                
+                let html = '';
+                this.carouselItems.forEach(item => {
+                    html += `
+                    <tr>
+                        <td>
+                            <img src="${item.imageUrl}" alt="${item.title}" style="width: 80px; height: 50px; object-fit: cover;">
+                        </td>
+                        <td>${item.title}</td>
+                        <td>${item.description.substring(0, 50)}${item.description.length > 50 ? '...' : ''}</td>
+                        <td>
+                            ${item.active ? 
+                                '<span class="badge bg-success">Active</span>' : 
+                                '<span class="badge bg-secondary">Inactive</span>'
+                            }
+                        </td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-primary me-2" onclick="AppData.editCarouselItem(${item.id})">
+                                <i class="bi bi-pencil"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger" onclick="AppData.deleteCarouselItem(${item.id})">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    `;
+                });
+                
+                container.innerHTML = html;
+            },
+            
+            // Edit carousel item
+            editCarouselItem: function(id) {
+                const item = this.carouselItems.find(c => c.id === id);
+                if (!item) return;
+                
+                const container = document.getElementById('adminSections');
+                
+                const html = `
+                <h3>Edit Carousel Item</h3>
+                <form id="editCarouselForm">
+                    <div class="mb-3">
+                        <label for="editCarouselTitle" class="form-label">Title</label>
+                        <input type="text" class="form-control" id="editCarouselTitle" value="${item.title}" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="editCarouselDescription" class="form-label">Description</label>
+                        <textarea class="form-control" id="editCarouselDescription" rows="3" required>${item.description}</textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="editCarouselImageUrl" class="form-label">Image URL</label>
+                        <input type="text" class="form-control" id="editCarouselImageUrl" value="${item.imageUrl}" required>
+                        <small class="text-muted">Enter a valid image URL.</small>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="editCarouselActive" ${item.active ? 'checked' : ''}>
+                            <label class="form-check-label" for="editCarouselActive">
+                                Active (Show in carousel)
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between">
+                        <button type="button" class="btn btn-secondary" onclick="AppData.loadAdminCarousel()">Cancel</button>
+                        <button type="button" class="btn btn-primary" onclick="AppData.updateCarouselItem(${id})">Update Carousel Item</button>
+                    </div>
+                </form>
+                `;
+                
+                container.innerHTML = html;
+            },
+            
+            // Update carousel item
+            updateCarouselItem: function(id) {
+                const title = document.getElementById('editCarouselTitle').value;
+                const description = document.getElementById('editCarouselDescription').value;
+                const imageUrl = document.getElementById('editCarouselImageUrl').value;
+                const active = document.getElementById('editCarouselActive').checked;
+                
+                if (!title || !description || !imageUrl) {
+                    alert('Please fill in all required fields');
+                    return;
+                }
+                
+                const index = this.carouselItems.findIndex(c => c.id === id);
+                if (index === -1) return;
+                
+                this.carouselItems[index] = {
+                    id: id,
+                    title: title,
+                    description: description,
+                    imageUrl: imageUrl,
+                    active: active
+                };
+                
+                this.saveData();
+                this.loadAdminCarousel();
+                
+                alert('Carousel item updated successfully!');
+            },
+            
+            // Delete carousel item
+            deleteCarouselItem: function(id) {
+                if (confirm('Are you sure you want to delete this carousel item?')) {
+                    this.carouselItems = this.carouselItems.filter(c => c.id !== id);
+                    this.saveData();
+                    this.loadAdminCarousel();
+                    alert('Carousel item deleted successfully!');
+                }
+            },
+            
+            // Load admin messages
+            loadAdminMessages: function() {
+                const container = document.getElementById('adminSections');
+                
+                let html = `
+                <h3>User Messages</h3>
+                
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Subject</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminMessagesTable">
+                        </tbody>
+                    </table>
+                </div>
+                `;
+                
+                container.innerHTML = html;
+                
+                // Populate the table
+                this.populateAdminMessagesTable();
+            },
+            
+            // Populate admin messages table
+            populateAdminMessagesTable: function() {
+                const container = document.getElementById('adminMessagesTable');
+                if (!container) return;
+                
+                let html = '';
+                this.messages.forEach(msg => {
+                    html += `
+                    <tr>
+                        <td>${msg.name}</td>
+                        <td>${msg.email}</td>
+                        <td>${msg.subject}</td>
+                        <td>${msg.date}</td>
+                        <td>${msg.read ? '<span class="badge bg-success">Read</span>' : '<span class="badge bg-warning">Unread</span>'}</td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-primary me-2" onclick="AppData.viewMessage(${msg.id})">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger" onclick="AppData.deleteMessage(${msg.id})">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    `;
+                });
+                
+                container.innerHTML = html;
+            },
+            
+            // Load admin settings
+            loadAdminSettings: function() {
+                const container = document.getElementById('adminSections');
+                
+                let html = `
+                <h3>Website Settings</h3>
+                
+                <form id="adminSettingsForm">
+                    <div class="mb-3">
+                        <label for="siteTitle" class="form-label">Site Title</label>
+                        <input type="text" class="form-control" id="siteTitle" value="Sidama Regional State Planning and Development Bureau">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="adminEmail" class="form-label">Admin Email</label>
+                        <input type="email" class="form-control" id="adminEmail" value="admin@sidamaplanning.gov.et">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="contactPhone" class="form-label">Contact Phone</label>
+                        <input type="text" class="form-control" id="contactPhone" value="+251-46-XXX-XXXX">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="facebookUrl" class="form-label">Facebook URL</label>
+                        <input type="url" class="form-control" id="facebookUrl" value="https://facebook.com/sidamaplanning">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="twitterUrl" class="form-label">Twitter URL</label>
+                        <input type="url" class="form-control" id="twitterUrl" value="https://twitter.com/sidamaplanning">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="youtubeUrl" class="form-label">YouTube URL</label>
+                        <input type="url" class="form-control" id="youtubeUrl" value="https://youtube.com/sidamaplanning">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="linkedinUrl" class="form-label">LinkedIn URL</label>
+                        <input type="url" class="form-control" id="linkedinUrl" value="https://linkedin.com/company/sidamaplanning">
+                    </div>
+                    
+                    <div class="d-grid">
+                        <button type="button" class="btn btn-primary" onclick="AppData.saveSettings()">Save Settings</button>
+                    </div>
+                </form>
+                `;
+                
+                container.innerHTML = html;
+            },
+            
+            // Save settings
+            saveSettings: function() {
+                alert('Settings saved successfully!');
+                // In a real application, you would save these settings to localStorage
+            },
+            
+            // Update admin dashboard counts
+            updateAdminDashboardCounts: function() {
+                document.getElementById('newsCount').textContent = this.news.length;
+                document.getElementById('eventsCount').textContent = this.events.length;
+                document.getElementById('documentsCount').textContent = this.documents.length;
+                document.getElementById('messagesCount').textContent = this.messages.length;
+            },
+            
+            // Simulate file download
+            downloadFile: function(filename) {
+                alert(`Downloading: ${filename}\n\nNote: In a real implementation, this would download the actual file from the server.`);
+                
+                // Update download count for documents
+                const docTitle = filename.replace('.pdf', '').replace('.docx', '').replace('.xlsx', '');
+                const docIndex = this.documents.findIndex(d => d.title === docTitle);
+                if (docIndex !== -1) {
+                    this.documents[docIndex].downloads++;
+                    this.saveData();
+                }
+            },
+            
+            // View message
+            viewMessage: function(id) {
+                const msg = this.messages.find(m => m.id === id);
+                if (!msg) return;
+                
+                // Mark as read
+                msg.read = true;
+                this.saveData();
+                
+                alert(`Message from: ${msg.name} (${msg.email})\n\nSubject: ${msg.subject}\n\nMessage: ${msg.message}\n\nDate: ${msg.date}`);
+                
+                // Reload messages table
+                this.loadAdminMessages();
+            },
+            
+            // Delete message
+            deleteMessage: function(id) {
+                if (confirm('Are you sure you want to delete this message?')) {
+                    this.messages = this.messages.filter(m => m.id !== id);
+                    this.saveData();
+                    this.loadAdminMessages();
+                    alert('Message deleted successfully!');
+                }
+            }
+        };
+        
+        // Initialize the application when the page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            AppData.init();
+        });
+    </script>
+</body>
+</html>
